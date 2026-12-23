@@ -566,9 +566,9 @@ export const generateHostCompatTable = (
     const nsProbeName = `__floway_compat_${probe.side}_ns__.ts`;
     const defProbeName = `__floway_compat_${probe.side}_def__.ts`;
     const tsconfigName = `__floway_compat_${probe.side}__.tsconfig.json`;
-    const nsProbePath = resolve(probe.baseDir, nsProbeName);
-    const defProbePath = resolve(probe.baseDir, defProbeName);
-    const tsconfigPath = resolve(probe.baseDir, tsconfigName);
+    const nsProbePath = toPosixPath(resolve(probe.baseDir, nsProbeName));
+    const defProbePath = toPosixPath(resolve(probe.baseDir, defProbeName));
+    const tsconfigPath = toPosixPath(resolve(probe.baseDir, tsconfigName));
 
     virtualFiles[nsProbePath] = buildNamespaceProbeSource(probe.specifiers);
     virtualFiles[defProbePath] = buildDefaultProbeSource(probe.specifiers);
@@ -662,9 +662,9 @@ export const fingerprintModuleSourceForTesting = (
   const baseDir = resolve(DEFAULT_REPO_ROOT, 'tools/plugin-sdk');
   const repoRoots = createRepoRootPrefixes(DEFAULT_REPO_ROOT);
   const modSpecifier = './__floway_compat_fixture_mod__.ts';
-  const modPath = resolve(baseDir, '__floway_compat_fixture_mod__.ts');
-  const probePath = resolve(baseDir, '__floway_compat_fixture_probe__.ts');
-  const tsconfigPath = resolve(baseDir, '__floway_compat_fixture__.tsconfig.json');
+  const modPath = toPosixPath(resolve(baseDir, '__floway_compat_fixture_mod__.ts'));
+  const probePath = toPosixPath(resolve(baseDir, '__floway_compat_fixture_probe__.ts'));
+  const tsconfigPath = toPosixPath(resolve(baseDir, '__floway_compat_fixture__.tsconfig.json'));
 
   const virtualFiles: Record<string, string> = {
     [modPath]: moduleSource,
