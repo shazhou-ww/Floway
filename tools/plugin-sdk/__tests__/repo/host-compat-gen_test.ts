@@ -132,10 +132,12 @@ describe('host-compat-gen', () => {
   }, 45_000);
 
   test('normalizeTypeSignatureForTesting strips machine-specific roots, pnpm store segments, unique-symbol IDs, and extra whitespace', () => {
-    const raw = '(\n  a: import("/Users/dev/repo/gateway/repo/src/types").Repo,\n'
-      + '  b: import("/Users/dev/repo/node_modules/.pnpm/zod@4.6.7/node_modules/zod/index").ZodType,\n'
+    const repoRoot = join(tmpdir(), 'floway-host-compat-fixture');
+    const importRoot = repoRoot.replaceAll('\\', '/');
+    const raw = `(\n  a: import("${importRoot}/gateway/repo/src/types").Repo,\n`
+      + `  b: import("${importRoot}/node_modules/.pnpm/zod@4.6.7/node_modules/zod/index").ZodType,\n`
       + '  c: { __@browserUsable@32: never }\n) => void';
-    const normalized = normalizeTypeSignatureForTesting(raw, '/Users/dev/repo');
+    const normalized = normalizeTypeSignatureForTesting(raw, repoRoot);
     expect(normalized).toBe(
       '( a: import("<repo>/gateway/repo/src/types").Repo, b: import("node_modules/zod/index").ZodType, c: { __@browserUsable: never } ) => void',
     );
