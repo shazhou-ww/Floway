@@ -549,7 +549,7 @@ export const packSdkDistribution = async (
       'utf8',
     );
 
-    const tscBin = resolve(repoRoot, 'tools/plugin-sdk/node_modules/.bin/tsc');
+    const tscBin = join(dirname(createRequire(import.meta.url).resolve('typescript/package.json')), 'bin', 'tsc');
     if (!existsSync(tscBin)) {
       throw new Error(`Could not locate tsc binary at "${tscBin}".`);
     }
@@ -557,7 +557,7 @@ export const packSdkDistribution = async (
     // non-deterministic order under load; single-threaded emit keeps
     // tarball hashes byte-for-byte reproducible across runs.
     try {
-      execFileSync(tscBin, ['--singleThreaded', '-p', tempTsconfigPath], {
+      execFileSync(process.execPath, [tscBin, '--singleThreaded', '-p', tempTsconfigPath], {
         cwd: repoRoot,
         encoding: 'utf8',
         stdio: 'pipe',
